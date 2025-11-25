@@ -1,73 +1,117 @@
-# React + TypeScript + Vite
+# Frontend Documentation
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite + TypeScript frontend for the Rewards Redemption App.
 
-Currently, two official plugins are available:
+## 🚀 Quick Start (Docker)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The frontend is containerized and can be run independently from `rewards-app/frontend`.
 
-## React Compiler
+### Build and Start
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+docker-compose build
+docker-compose up
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+This starts the Vite dev server inside a container and exposes it on **port 5173**.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Access the Application
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Frontend URL:** [http://localhost:5173](http://localhost:5173)
+
+### Test Credentials
+
+Login using the test user:
+
+- **Email:** `test@example.com`
+- **Password:** `password123`
+
+---
+
+## 🧪 Running Tests
+
+The frontend uses **Vitest** for testing.
+
+### Run Tests Inside Docker
+
+```bash
+# Enter the container
+docker-compose exec frontend sh
+
+# Run tests
+npm run test:run
 ```
+
+---
+
+## 📦 Manual Dependency Installation
+
+Dependencies are automatically installed during the Docker build. If you need to manually install:
+
+```bash
+docker-compose exec frontend sh
+npm install
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **React 18** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Fast build tool
+- **Redux Toolkit** - State management
+- **React Router** - Client-side routing
+- **Tailwind CSS** - Styling
+- **Vitest + React Testing Library** - Testing
+
+---
+
+## 📁 Project Structure
+
+```
+src/
+├── api/              # API client & endpoints
+├── components/       # Reusable UI components
+├── pages/            # Page-level components
+├── redux/            # Redux store, actions, reducers
+└── test/             # Test utilities & setup
+```
+
+---
+
+## 🔗 API Integration
+
+The frontend communicates with the backend API (Rails) via REST endpoints:
+
+- `GET /api/rewards` - Fetch available rewards
+- `GET /api/redemptions` - Fetch user redemption history
+- `POST /api/redemptions` - Redeem a reward
+- `GET /api/users/me` - Get current user & points balance
+
+Base API URL is configured in `src/api/client.ts`.
+
+---
+
+## 📝 Available Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview production build |
+| `npm run test:run` | Run tests (non-watch) |
+| `npm test` | Run tests in watch mode |
+| `npm run lint` | Lint code with ESLint |
+
+---
+
+## 🐳 Docker Configuration
+
+The frontend uses a multi-stage Dockerfile with:
+
+- **Node 18 Alpine** base image
+- Hot reload enabled for development
+- Volume mounts for live code updates
+
+See `docker-compose.yml` and `Dockerfile` for details.
